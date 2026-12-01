@@ -47,6 +47,22 @@ See `command/init-2env.md` for the full step-by-step flow, and
 `docs/superpowers/specs/2026-07-05-init-2env-convex-design.md` for the design
 rationale.
 
+## `/issue-setup` — the Linear workflow in an existing repo
+
+`scripts/sync.sh` also installs `/issue-setup`. Run it from the main checkout
+of any existing repo: it detects the backend (Supabase / Convex / none),
+package manager and build/lint scripts, asks for the Linear team and whether
+to use worktrees and a revmux pass in `/close-issue`, writes
+`.claude/issue-flow.json`, and stamps `.claude/commands/issue.md` +
+`close-issue.md` from `templates/claude-commands/` via
+`scripts/issue-setup.sh`. `/init-2env` uses the same script.
+
+To roll a template change out to a project, edit the template and re-run
+`/issue-setup` (or `bash scripts/issue-setup.sh <repo>`) there — the JSON
+config makes it non-interactive. Templates use `{{VAR}}` markers plus
+`{{#FLAG}}…{{/FLAG}}` optional blocks (`IF_WORKTREES`, `IF_NO_WORKTREES`,
+`IF_SUPABASE`, `IF_CONVEX`, `IF_REVMUX`), see `scripts/lib/stamp.sh`.
+
 ## One-time prerequisites
 
 The command **checks** for these but can't set them up for you — Phase 0
