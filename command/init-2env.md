@@ -37,7 +37,7 @@ Print the FULL PLAN: repo (name+visibility), backend resources (Convex project +
 3. **GitHub**: `scripts/create-github-repo.sh <name> <vis>` → capture repo URL and `owner/repo`.
 4. **Stamp templates** (export TEAM_KEY, TEAM_NAME, AUTHOR_PREFIX, PROJECT_NAME, BUILD_CMD, LINT_CMD, and `CONVEX_PROJECT_SLUG` or `SUPABASE_PROJECT_SLUG` depending on backend, then use `stamp_dir`/`stamp_file` from `scripts/lib/stamp.sh`):
    - `templates/github-workflows/convex-deploy-{dev,prod}.yml` (Convex) or `templates/github-workflows/supabase-deploy-{dev,prod}.yml` (Supabase) → `.github/workflows/`.
-   - `templates/claude-commands/*` → `.claude/commands/` (backend-agnostic, unchanged).
+   - `/issue` + `/close-issue`: write `.claude/issue-flow.json` (`team_key`, `team_name`, `author_prefix`, `build_cmd`, `lint_cmd`, `install_cmd` from the detected package manager, `backend` = `convex`|`supabase`, `migration_doc: "docs/DEV-PROD-WORKFLOW.md"` for Supabase, `worktrees: true`, `revmux: true`), then run `scripts/issue-setup.sh "$PWD"` — the same path `/issue-setup` uses on existing repos. Commit `.claude/issue-flow.json` too.
    - `templates/CLAUDE.md` (Convex) or `templates/CLAUDE.supabase.md` (Supabase) → `./CLAUDE.md`.
    - `templates/docs/DEV-PROD-WORKFLOW.md` (Convex) or `templates/docs/DEV-PROD-WORKFLOW.supabase.md` (Supabase) → `./docs/DEV-PROD-WORKFLOW.md`.
    - `templates/env/.env.example` (Convex) or `templates/env/.env.supabase.example` (Supabase) → `./.env.example`.
