@@ -20,6 +20,9 @@ done
 export TEAM_KEY="$(get team_key)" TEAM_NAME="$(get team_name)" AUTHOR_PREFIX="$(get author_prefix)"
 export BUILD_CMD="$(get build_cmd)" LINT_CMD="$(get lint_cmd)" INSTALL_CMD="$(get install_cmd)"
 export MIGRATION_DOC="$(get migration_doc)"
+export STAGING_URL="$(get staging_url)"
+export IF_STAGING=$([ -n "$STAGING_URL" ] && echo 1 || echo 0)
+export IF_NO_STAGING=$((1 - IF_STAGING))
 export IF_WORKTREES="$(flag worktrees)" IF_REVMUX="$(flag revmux)"
 export IF_NO_WORKTREES=$((1 - IF_WORKTREES))
 case "$(get backend)" in
