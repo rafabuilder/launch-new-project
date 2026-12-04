@@ -24,6 +24,7 @@ Install the `/issue` + `/close-issue` workflow into the repo at `git rev-parse -
 - **Linear team**: call `mcp__plugin_linear_linear__list_teams`; offer the teams whose key appears in recent branch names / commit subjects (`git log --oneline -50`) first. Stores `team_key` (e.g. `WYK`) and `team_name`.
 - **Worktrees**: *Sí (Recommended — sessions in parallel)* / *No (checkout in the main tree)*.
 - **revmux in /close-issue**: *Sí (Recommended — skips itself when revmux isn't installed or the diff is tiny)* / *No*.
+- **Staging URL** (for the "How to test it" block /close-issue writes on the Linear issue): offer any `https://…staging…` / preview URL found in README, CLAUDE.md, `docs/`, `netlify.toml` or `vercel.json` first; allow empty (the block then says "Open the staging app").
 - Confirm the detected `author_prefix`, backend and commands in the same call only if detection was ambiguous.
 
 ## 4. Write config + stamp
@@ -31,7 +32,7 @@ Install the `/issue` + `/close-issue` workflow into the repo at `git rev-parse -
 - Write `.claude/issue-flow.json`:
   ```json
   { "team_key": "", "team_name": "", "author_prefix": "", "build_cmd": "", "lint_cmd": "", "install_cmd": "",
-    "backend": "supabase|convex|none", "migration_doc": "", "worktrees": true, "revmux": true }
+    "backend": "supabase|convex|none", "migration_doc": "", "worktrees": true, "revmux": true, "staging_url": "" }
   ```
   (`migration_doc` only for supabase.)
 - Run `bash __LNP_ROOT__/scripts/issue-setup.sh "$(git rev-parse --show-toplevel)"`. On non-zero exit, show stderr and stop.
